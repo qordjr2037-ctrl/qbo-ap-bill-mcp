@@ -1,4 +1,6 @@
 # Pagelab Bills — QBO AP Bill MCP Server (`qbo-ap-bill-mcp`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-qbo-ap-bill-mcp-f8186052/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-qbo-ap-bill-mcp-f8186052)
+
 
 Zero-dependency **Model Context Protocol (MCP)** server for **Accounts Payable (AP) automation** and **QuickBooks Online (QBO) Bill entry**.
 
