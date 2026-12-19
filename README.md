@@ -1,5 +1,8 @@
 # Pagelab Bills — QBO AP Bill MCP Server (`qbo-ap-bill-mcp`)
 
+> **Free 5-Second Online QuickBooks Online AP Bill CSV Exporter & 90-Day Duplicate Checker (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/?utm_source=gh-readme) | Lightweight **Bill.com / Stampli alternative** for small-business bookkeeping: [Run Free AP Audit ->](https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-readme)
+
+
 Zero-dependency **Model Context Protocol (MCP)** server for **Accounts Payable (AP) automation** and **QuickBooks Online (QBO) Bill entry**.
 
 - **Free Interactive Web Tool (No Install):** [https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/](https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/)
