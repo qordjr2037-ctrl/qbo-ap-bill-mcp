@@ -66,7 +66,12 @@ Total: $945.00</textarea>
           <button class="sec" onclick="shareLink()">Copy Share Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
         </div>
       </div>
-      <div class="card">
+      <!-- VA-RES-TOP-CTA -->
+<div class="va-res-top-cta" id="res-top-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;border-radius:10px;padding:12px 14px;margin:12px 0">
+  <div style="font-size:.9rem;color:#ecfdf5"><strong>&#9889; Instant 5s QBO AP Bill &amp; Reconciliation Report</strong> <span style="color:#a7f3d0;font-size:.82rem">· No Email · No Login · 1 Free</span></div>
+  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:.88rem;cursor:pointer">&#9889; Get Free 5s Report (No Email) &rarr;</button>
+</div>
+<div class="card">
         <strong>Audit Result</strong> <span id="statusBadge" class="badge ok">READY</span>
         <pre id="auditOut">Click "Validate &amp; Export QBO CSV" to run.</pre>
         <strong>QuickBooks Online Bill Import CSV</strong>
@@ -173,8 +178,10 @@ runAudit(false);
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/O102/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/qbo-ap-bill-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Vendor Invoices *</label><textarea name="invoices" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Acme Supply INV-2041 $1,420.00 Net 30 | Materials</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Chart of Accounts *</label><textarea name="accounts" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">5010 Materials, 6100 Software, 6200 Freight</textarea></div>
+    <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: edit payload or add email (not required — 1-tap opens instantly in browser) &#9662;</summary>
+<div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Vendor Invoices *</label><textarea name="invoices" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Acme Supply INV-2041 $1,420.00 Net 30 | Materials</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Chart of Accounts *</label><textarea name="accounts" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">5010 Materials, 6100 Software, 6200 Freight</textarea></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div>
+</details>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 29 / month</button>
@@ -249,7 +256,7 @@ window.vaCopyMdBadge = function(btn) {
 </style>
 <div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
   <button type="button" class="va-m-run" onclick="try{runAudit(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
-  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{shareLink();}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
 <script data-va-oneclick="v1">
