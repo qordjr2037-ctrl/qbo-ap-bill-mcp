@@ -1,0 +1,25 @@
+{
+  "name": "qbo-ap-bill-mcp",
+  "version": "1.0.0",
+  "description": "Offline AP vendor invoice parser, 90-day duplicate bill auditor & QuickBooks Online Bill CSV exporter MCP server.",
+  "license": "MIT",
+  "bin": {
+    "qbo-ap-bill-mcp": "bin/qbo-ap-bill-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "quickbooks",
+    "quickbooks-online",
+    "accounts-payable",
+    "ap-automation",
+    "invoice-parser",
+    "bookkeeping",
+    "accounting"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/qbo-ap-bill-mcp.git"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=github&utm_medium=pkg"
+}

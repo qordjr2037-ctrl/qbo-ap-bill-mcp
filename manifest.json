@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "qbo-ap-bill-mcp",
+  "display_name": "Pagelab Bills — AP Invoice to QuickBooks Online Bill MCP",
+  "version": "1.0.0",
+  "description": "Offline Accounts Payable (AP) vendor invoice parser, 90-day duplicate bill detector, GL account suggester, and QuickBooks Online Bill CSV exporter.",
+  "author": {
+    "name": "Pagelab Bills",
+    "url": "https://github.com/qordjr2037-ctrl/qbo-ap-bill-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/qbo-ap-bill-mcp"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/qbo-ap-bill-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/qbo-ap-bill-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "parse_vendor_invoice",
+      "description": "Parse raw AP vendor invoice text into structured header, due date, line items, and suggested QuickBooks GL accounts."
+    },
+    {
+      "name": "audit_ap_bill_duplicates",
+      "description": "Check a parsed AP bill against 90-day bill history for duplicates, math discrepancies, and missing QBO fields."
+    },
+    {
+      "name": "export_qbo_bill_csv",
+      "description": "Export a validated AP bill into QuickBooks Online Bill import CSV format."
+    }
+  ]
+}
