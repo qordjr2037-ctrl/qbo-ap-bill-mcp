@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Free AP Invoice to QuickBooks Online Bill Validator & CSV Converter — Pagelab Bills</title>
   <meta name="description" content="Free client-side Accounts Payable (AP) vendor invoice parser, 90-day duplicate bill checker, GL account suggester, and QuickBooks Online Bill CSV exporter." />
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pagelab QBO AP Bill Validator & CSV Converter","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444; }
+    .top-cta { background: linear-gradient(135deg, #1e3a8a, #0f172a); border: 1px solid #38bdf8; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; font-size: 14px; }
+    .top-cta a { background: #22c55e; color: #052e16; font-weight: 700; text-decoration: none; padding: 9px 15px; border-radius: 8px; white-space: nowrap; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.5; }
     .wrap { max-width: 960px; margin: 0 auto; }
     h1 { font-size: 1.6rem; margin: 0 0 8px; }
@@ -27,6 +31,10 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="top-cta">
+      <div><strong>Pagelab Bills for QuickBooks Online</strong> &mdash; Forward vendor PDFs &rarr; auto-extract, duplicate-check &amp; post directly to QBO.</div>
+      <a href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-pagelab&amp;utm_medium=webtool&amp;utm_campaign=top_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Order &rarr;</a>
+    </div>
     <h1>AP Invoice &rarr; QuickBooks Online Bill Validator &amp; CSV Converter</h1>
     <p class="sub">100% browser-side, zero upload. Parse vendor invoices, catch 90-day duplicate bills &amp; math errors, auto-suggest GL accounts, and export QBO Bill CSV.</p>
     <div class="grid">
@@ -43,7 +51,7 @@ Total: $945.00</textarea>
         <strong style="display:block;margin-top:10px;">2. Recent 90-Day Bills (optional: vendor, inv#, total per line)</strong>
         <textarea id="hist" style="min-height:70px;">Acme Freight Logistics LLC, INV-2026-4401, 945.00</textarea>
         <div class="btns">
-          <button onclick="runAudit()">Validate &amp; Export QBO CSV</button>
+          <button onclick="runAudit(true)">Validate &amp; Export QBO CSV</button>
           <button class="sec" onclick="downloadCsv()">Download CSV</button>
           <button class="sec" onclick="shareLink()">Copy Share Link</button>
         </div>
@@ -60,9 +68,9 @@ Total: $945.00</textarea>
         <strong>Want hands-free AP Bill entry directly into QuickBooks Online?</strong><br/>
         <span style="color:#cbd5e1;font-size:14px;">Forward vendor PDFs to your dedicated <code>bills+@</code> address &mdash; Pagelab Bills extracts line items, checks 90-day duplicates, attaches PDFs, and posts Bills to QBO automatically.</span>
       </div>
-      <a class="cta" href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-pagelab&utm_medium=webtool" target="_blank" rel="noopener">Automate QBO Bills &rarr;</a>
+      <a class="cta" href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-pagelab&utm_medium=webtool&utm_campaign=bottom_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Automate QBO Bills &rarr;</a>
     </div>
-    <p class="sub" style="margin-top:14px;font-size:12px;">Also available as a free local MCP server for Claude Desktop &amp; Cursor: <a href="https://github.com/qordjr2037-ctrl/qbo-ap-bill-mcp" style="color:#38bdf8;">qordjr2037-ctrl/qbo-ap-bill-mcp</a></p>
+    <p class="sub" style="margin-top:14px;font-size:12px;">Also available as a free local MCP server: <a href="https://github.com/qordjr2037-ctrl/qbo-ap-bill-mcp" style="color:#38bdf8;">qordjr2037-ctrl/qbo-ap-bill-mcp</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/qbo-ap-bill-import-csv-template/" style="color:#38bdf8;">Free QBO Bill CSV Template &amp; Bill.com Comparison</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/" style="color:#38bdf8;">All Free Ops Tools</a></p>
   </div>
 <script>
 const GL_RULES = [
@@ -79,7 +87,7 @@ function num(s){ const n=parseFloat(String(s||'').replace(/[$,\s]/g,'')); return
 function addDays(ds,d){ const dt=new Date(ds); if(isNaN(dt)) return ''; dt.setUTCDate(dt.getUTCDate()+d); return dt.toISOString().slice(0,10); }
 function csvEsc(v){ const s=String(v==null?'':v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
 let lastCsv='';
-function runAudit(){
+function runAudit(isUser){
   const lines=document.getElementById('inv').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   let vendor='', invNo='', invDate='', dueDate='', terms=30, tax=0, declTotal=null;
   const items=[];
@@ -125,9 +133,11 @@ function runAudit(){
   });
   lastCsv=rows.join('\n');
   document.getElementById('csvOut').textContent=lastCsv;
+  if(isUser && window.__vaBeacon) window.__vaBeacon('run');
 }
 function downloadCsv(){
-  if(!lastCsv) runAudit();
+  if(!lastCsv) runAudit(false);
+  if(window.__vaBeacon) window.__vaBeacon('download_csv');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([lastCsv],{type:'text/csv'}));
   a.download='qbo-bill-import.csv';
@@ -136,14 +146,15 @@ function downloadCsv(){
 function shareLink(){
   const payload=btoa(unescape(encodeURIComponent(document.getElementById('inv').value)));
   const u=location.origin+location.pathname+'#s='+payload;
+  if(window.__vaBeacon) window.__vaBeacon('share_link');
   navigator.clipboard.writeText(u);
   alert('Shareable audit link copied!');
 }
 if(location.hash.startsWith('#s=')){
   try{ document.getElementById('inv').value=decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(e){}
 }
-runAudit();
+runAudit(false);
 </script>
-<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
 </body>
 </html>
