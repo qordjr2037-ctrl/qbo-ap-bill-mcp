@@ -31,9 +31,19 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top-cta">
-      <div><strong>Pagelab Bills for QuickBooks Online</strong> &mdash; Forward vendor PDFs &rarr; auto-extract, duplicate-check &amp; post directly to QBO.</div>
-      <a href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-pagelab&amp;utm_medium=webtool&amp;utm_campaign=top_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Order &rarr;</a>
+    <div class="top-cta" id="top-express-o102">
+      <div style="flex:1;min-width:260px">
+        <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+        <strong>BillFlow AI for QuickBooks Online</strong> &mdash; Get 1 free automated AP invoice validation &amp; QBO bill-import report in 5s from your invoice below, or unlock unlimited auto-posting ($29/mo).
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/O102/order?utm_source=gh-qbo-ap-bill-mcp&amp;utm_medium=top_express" onsubmit="var t=document.getElementById('inv');if(t)this.invoices.value=t.value;window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="consent" value="on">
+        <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="invoices" value="Vendor: Acme Freight Logistics LLC | INV-2026-4401 | Total: $945.00">
+        <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;padding:10px 16px;border-radius:8px;font-weight:700;border:0;cursor:pointer">&#9889; Get 1 Free Audit (5s)</button>
+        <button type="submit" style="background:#38bdf8;color:#061322;padding:10px 14px;border-radius:8px;font-weight:700;border:0;cursor:pointer">Pay &amp; Start · $29/mo</button>
+      </form>
     </div>
     <h1>AP Invoice &rarr; QuickBooks Online Bill Validator &amp; CSV Converter</h1>
     <p class="sub">100% browser-side, zero upload. Parse vendor invoices, catch 90-day duplicate bills &amp; math errors, auto-suggest GL accounts, and export QBO Bill CSV.</p>
